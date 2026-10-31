@@ -1,20 +1,30 @@
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useFonts, Outfit_400Regular, Outfit_500Medium, Outfit_700Bold } from '@expo-google-fonts/outfit';
+import { RootNavigator } from './src/navigation/RootNavigator';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { GlobalAlert } from './src/components/GlobalAlert';
+import { usePushNotifications } from './src/hooks/usePushNotifications';
 
 export default function App() {
+  let [fontsLoaded] = useFonts({
+    Outfit_400Regular,
+    Outfit_500Medium,
+    Outfit_700Bold,
+  });
+
+  // Initialize push notifications
+  usePushNotifications();
+
+  if (!fontsLoaded) {
+    return null; // The RootNavigator has a splash screen, but fonts need to load first
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <StatusBar style="light" />
+      <RootNavigator />
+      <GlobalAlert />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFD700;
+  --color-dark-900: #000000;
+  --color-dark-800: #111111;
+  --color-dark-700: #222222;
+  --color-text-dim: #888888;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-dark-900);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+}
+
+.glass-panel {
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
